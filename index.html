@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Controle de Produção — SENAI SC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <header>
+    <img src="Logo-SENAI_EP.png" alt="SENAI" class="logo">
+    <h1>Controle de Produção</h1>
+  </header>
+
+  <nav class="tabs">
+  <button class="tab active" data-tab="tampinhas">Tampinhas</button>
+  <button class="tab" data-tab="triturado">Triturado</button>
+  <button class="tab" data-tab="pecas">Peças</button>
+  <button class="tab" data-tab="pacotes">Pacotes</button>
+  <button class="tab" data-tab="cores">Cores</button>
+</nav>
+
+  <main>
+    <!-- ================================================ -->
+    <!-- FORMULÁRIO MODELO — NÃO ALTERAR ESTA SEÇÃO       -->
+    <!-- Use este bloco como base para os outros grupos   -->
+    <!-- ================================================ -->
+
+<section id="tampinhas" class="panel"> 
+  <form class="form" data-tabela="tampinhas"> 
+    <h3>Lançar Tampinhas</h3> 
+    <label>Data <input type="date" name="data" required></label> 
+
+    <label>Cor <select name="cor" required><option value="">Selecione a cor</option></select> </label> 
+  
+    <label>Peso (kg) <input type="number" name="kg" step="0.01" min="0" required></label> 
+  
+    <button type="submit">Salvar</button> </form> </section>
+  </form>
+</section>
+
+    <!-- ================================================== -->
+    <!-- ETAPA 1 —  TRITURADO                          -->
+    <!-- Crie aqui a section id="triturado" com o form      -->
+    <!-- data-tabela="triturado" e o campo de peso "peso"   -->
+    <!-- ================================================== -->
+
+<section id="triturado" class="panel active"> 
+  <form class="form" data-tabela="triturado"> 
+    <h3>Lançar Materiais Triturados</h3> 
+  
+    <label>Data <input type="date" name="data" required></label> 
+
+    <label>Cor <select name="cor" required><option value="">Selecione a cor</option></select> </label> 
+  
+    <label>Peso (kg) <input type="number" name="kg" step="0.01" min="0" required></label> 
+  
+    <button type="submit">Salvar</button> </form> </section>
+  </form>
+</section>
+
+
+    <!-- ================================================== -->
+    <!-- ETAPA 1 —  PEÇAS                              -->
+    <!-- Crie aqui a section id="pecas" com o form          -->
+    <!-- data-tabela="pecas", campos "peso" e "quantidade"  -->
+    <!-- ================================================== -->
+
+    <section id="pecas" class="panel active"> 
+      <form class="form" data-tabela="pecas"> 
+        <h3>Lançar Peças Produzidas</h3> 
+        
+        <label>Data <input type="date" name="data" required></label> 
+        
+        <label>Cor <select name="cor" required><option value="">Selecione a cor</option></select></label> 
+        
+        <label>Peso (kg) <input type="number" name="kg" step="0.01" min="0" required></label> 
+        
+        <label>Quantidade <input type="number" name="unidade" requerid></label>
+        
+        <button type="submit">Salvar</button> </form> </section>
+      </form>
+    </section>
+
+    <!-- ================================================== -->
+    <!-- ETAPA 1 —  PACOTES                            -->
+    <!-- Crie aqui a section id="pacotes" com o form        -->
+    <!-- data-tabela="pacotes", 
+     
+    
+    campos "descricao" e        -->
+    <!-- "quantidade" (este formulário NÃO tem cor)         -->
+    <!-- ================================================== -->
+
+    <section id="pacotes" class="panel active"> 
+      <form class="form" data-tabela="pacotes"> 
+        <h3>Lançar Pacotes Produzidos</h3> 
+
+        <label>Descrição <input type="text" name="descricao" requerid></label>
+        
+        <label>Quantidade <input type="number" name="unidade" requerid></label>
+        
+        <button type="submit">Salvar</button> </form> </section>
+      </form>
+    </section>
+
+    <!-- ================================================== -->
+    <!-- ETAPA 3 —  CORES                              -->
+    <!-- Crie aqui a section id="cores" com o form          -->
+    <!-- data-tabela="cadastro" (campo "cor") e uma lista   -->
+    <!-- <ul id="listaCoresCadastradas"></ul>               -->
+    <!-- ================================================== -->
+
+<section id="cores" class="panel">
+
+  <form class="form" data-tabela="cadastro">
+
+    <h3>Cadastrar Cores</h3>
+
+    <label>
+      Cor
+      <input
+        type="text"
+        name="cor"
+        placeholder="Digite o nome da cor"
+        required
+      >
+    </label>
+
+    <button type="submit">Cadastrar Cor</button>
+
+  </form>
+
+  <div class="cores-cadastradas">
+
+    <h3>Cores Cadastradas</h3>
+
+    <ul id="listaCoresCadastradas"></ul>
+
+  </div>
+
+</section>
+
+
+  
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

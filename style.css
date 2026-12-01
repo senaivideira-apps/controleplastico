@@ -1,0 +1,338 @@
+/* ============================================================ */
+/* CONTROLE DE PRODUÇÃO — SENAI SC                              */
+/* Arquivo: style.css (a "roupa" do site)                       */
+/* O CSS não decide nada sobre dados ou comportamento:          */
+/* ele define COMO tudo aparece — cores, tamanhos, posições.    */
+/* ============================================================ */
+
+/* ---------- BLOCO 1: VARIÁVEIS (a "paleta de tinta") ---------- */
+
+/* :root é o "porão" da página: declaramos valores que o resto
+   do arquivo reaproveita. Se um dia o SENAI mudar o azul,
+   troca AQUI e o site inteiro acompanha. */
+:root {
+  --azul: #003087;       /* azul oficial SENAI: header, títulos, botões */
+  --laranja: #F47920;    /* laranja oficial SENAI: destaques e ações */
+  --fundo: #f4f4f9;      /* cinza-azulado claro: fundo geral da página */
+  --texto: #1a1a1a;      /* quase-preto: cor padrão dos textos */
+}
+
+/* ---------- BLOCO 2: RESET E BASE (a "tela em branco") ---------- */
+
+/* Todo navegador tem padrões próprios (margens, espaçamentos).
+   O * zera tudo para os três navegadores começarem iguais. */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+/* box-sizing: border-box = quando você diz que uma caixa tem
+   200px de largura, o padding e a borda entram NOS 200px,
+   em vez de somar por cima. Evita caixas "estourando". */
+
+body {
+  font-family: 'Barlow', sans-serif;  /* fonte oficial do projeto */
+  background: var(--fundo);           /* usa a variável da paleta */
+  color: var(--texto);
+  min-height: 100vh;                  /* ocupa a tela inteira, mesmo com pouco conteúdo */
+}
+
+/* ---------- BLOCO 3: CABEÇALHO (o topo azul) ---------- */
+
+header {
+  background: var(--azul);
+  color: #fff;
+  padding: 18px 24px;
+  display: flex;        /* flexbox: alinha logo e título NA MESMA LINHA */
+  align-items: center;  /* centraliza verticalmente os dois */
+  gap: 16px;            /* espaço entre logo e título */
+}
+
+header .logo { height: 48px; }  /* altura fixa; a largura se ajusta sozinha */
+
+header h1 {
+  font-family: 'Barlow Condensed', sans-serif;  /* versão estreita: cabe mais texto */
+  font-size: 30px;
+  letter-spacing: 1px;  /* espaçinho entre letras: visual institucional */
+}
+
+/* ---------- BLOCO 4: MENU DE ABAS (a navegação) ---------- */
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;      /* se não couber, as abas quebram para a linha de baixo (celular) */
+  background: #fff;
+  border-bottom: 3px solid var(--laranja);  /* a faixa laranja embaixo do menu */
+  padding: 0 12px;
+}
+
+.tab {
+  background: transparent;   /* sem fundo: parece só texto clicável */
+  border: none;
+  padding: 14px 18px;
+  font-family: 'Barlow', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--azul);
+  cursor: pointer;           /* mãozinha ao passar o mouse */
+  border-bottom: 3px solid transparent;  /* "reserva" o lugar da barra laranja */
+  margin-bottom: -3px;       /* truque: faz a barra da aba cobrir a faixa do menu */
+}
+
+/* A aba ATIVA ganha a barra laranja embaixo e o texto laranja.
+   É o app.js que decide quem é ativo (troca a classe). */
+.tab.active {
+  border-bottom-color: var(--laranja);
+  color: var(--laranja);
+}
+
+/* ---------- BLOCO 5: ÁREA PRINCIPAL E TELAS ---------- */
+
+main { padding: 24px; max-width: 1200px; margin: 0 auto; }
+/* max-width + margin auto = em telas grandes o conteúdo fica
+   centralizado, sem esticar até as bordas */
+
+/* Painel = uma "tela" completa. display:none esconde;
+   .active mostra. Só UMA fica visível por vez. */
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* ---------- BLOCO 6: FILTRO DE PERÍODO ---------- */
+
+.filtro-periodo {
+  background: #fff;
+  border-radius: 8px;                 /* cantos arredondados */
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);  /* sombra suave: efeito de "flutuar" */
+}
+
+.filtro-periodo label {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--azul);
+}
+
+.filtro-periodo select {
+  padding: 8px 12px;
+  margin-left: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-family: 'Barlow', sans-serif;
+  font-size: 14px;
+}
+
+/* ---------- BLOCO 7: CARDS DE INDICADORES (os KPIs) ---------- */
+
+/* Grid automático: cada card tem no mínimo 180px e o navegador
+   encaixa quantos couberem por linha. No celular vira 1 por linha. */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 18px;
+  border-left: 5px solid var(--laranja);  /* a "listra" laranja na lateral esquerda */
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.card span { display: block; font-size: 13px; color: #666; }  /* rótulo pequeno em cima */
+.card strong { font-size: 24px; color: var(--azul); }         /* número grande embaixo */
+
+/* ---------- BLOCO 8: GRADE DE GRÁFICOS ---------- */
+
+/* Mesma lógica do grid dos cards, mas com mínimo de 320px:
+   gráficos precisam de mais espaço para serem legíveis. */
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.chart-box {
+  background: #fff;
+  border-radius: 8px;
+  padding: 18px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.chart-box h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 20px;
+  color: var(--azul);
+  margin-bottom: 12px;
+}
+
+/* ---------- BLOCO 9: FLUXO DE MATERIAL (a aba Fluxo) ---------- */
+
+.titulo-fluxo {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 26px;
+  color: var(--azul);
+  margin-bottom: 18px;
+}
+
+/* Cada etapa é um card com uma barra de progresso embaixo. */
+.fluxo-etapa {
+  background: #fff;
+  border-radius: 8px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.fluxo-info {
+  display: flex;
+  justify-content: space-between;  /* nome à esquerda, valor à direita */
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+
+.fluxo-info span { color: #555; font-weight: 600; }
+.fluxo-info strong { color: var(--azul); }
+
+/* A barra: um trilho cinza (#eee) com a parte preenchida dentro.
+   overflow:hidden corta o preenchido nos cantos arredondados. */
+.fluxo-barra {
+  height: 14px;
+  background: #eee;
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+.fluxo-preenchido {
+  height: 100%;
+  border-radius: 7px;
+  transition: width 0.5s;  /* animação: a barra "cresce" suavemente em meio segundo */
+}
+
+/* Os dois cards de saldo (aguardando trituração / produção). */
+.fluxo-saldos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+/* ---------- BLOCO 10: FORMULÁRIOS ---------- */
+
+.form {
+  background: #fff;
+  border-radius: 8px;
+  padding: 24px;
+  max-width: 460px;   /* formulário não precisa de tela inteira */
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.form h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 22px;
+  color: var(--azul);
+  margin-bottom: 16px;
+}
+
+.form label {
+  display: block;     /* cada label ocupa a linha inteira: campos empilham */
+  margin-bottom: 14px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form input,
+.form select {
+  width: 100%;        /* campo ocupa todo o espaço do label */
+  padding: 10px;
+  margin-top: 4px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-family: 'Barlow', sans-serif;
+  font-size: 15px;
+  background: #fff;
+}
+
+/* Foco = quando o usuário clica dentro do campo.
+   O outline laranja mostra onde está digitando. */
+.form input:focus,
+.form select:focus { outline: 2px solid var(--laranja); border-color: transparent; }
+
+.form button {
+  width: 100%;
+  padding: 12px;
+  background: var(--laranja);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-family: 'Barlow', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 6px;
+}
+
+.form button:hover { background: #d9650f; }  /* escurece um pouco ao passar o mouse */
+
+/* ---------- BLOCO 11: LINK "+ INSERIR NOVA COR" ---------- */
+
+.nova-cor {
+  display: inline-block;
+  margin-top: 6px;
+  color: var(--azul);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.nova-cor:hover { color: var(--laranja); }  /* fica laranja ao passar o mouse */
+
+/* ---------- BLOCO 12: LISTA DE CORES CADASTRADAS ---------- */
+
+.lista-cores {
+  background: #fff;
+  border-radius: 8px;
+  padding: 24px;
+  max-width: 460px;
+  margin-top: 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.lista-cores h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 20px;
+  color: var(--azul);
+  margin-bottom: 12px;
+}
+
+.lista-cores ul { list-style: none; }  /* tira as bolinhas padrão da lista */
+
+.lista-cores li {
+  padding: 8px 12px;
+  border-bottom: 1px solid #eee;  /* linha divisória entre cores */
+  font-size: 15px;
+}
+
+.lista-cores li:last-child { border-bottom: none; }  /* a última não precisa de linha */
+.lista-cores li.vazio { color: #999; font-style: italic; }  /* "Nenhuma cor cadastrada ainda" */
+
+/* ---------- BLOCO 13: TOAST (a mensagem rápida) ---------- */
+
+/* position:fixed = fica preso na tela mesmo rolando a página.
+   Ele começa "escondido" (opacity 0 e deslocado para baixo)
+   e o app.js adiciona a classe .show para ele subir e aparecer. */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);  /* centralizado + escondido embaixo */
+  background: var(--azul);
+  color: #fff;
+  padding: 14px 22px;
+  border-radius: 8px;
+  opacity: 0;
+  transition: all 0.3s;  /* animação de entrada/saída de 0,3s */
+  z-index: 100;          /* fica POR CIMA de todo o resto da página */
+}
+
+.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }  /* visível */
+.toast.erro { background: #c0392b; }  /* mensagem de erro fica vermelha */
