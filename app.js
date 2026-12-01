@@ -9,7 +9,7 @@
 
 // API_URL é o endereço do "garçom" (Apps Script) que busca e
 // entrega os dados da planilha.
-const API_URL = 'https://script.google.com/macros/s/AKfycbwUGAF3InX9H64fR3r8XdQlWlgWsWga63axWbI4zqYyLCrp587MhYX1AQ6gmH8ENDHT/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbwlUUfMgLKlAjDcKmTOlvZ4kBc5GLPVNTQ7JIJOTqSH5QUBvrhsvR0ockDrFa3PqmPb/exec';
 
 // Tempo que o site guarda os dados na memória antes de buscar de novo.
 // 30000 milissegundos = 30 segundos. Evita pedir tudo à planilha a cada clique.
